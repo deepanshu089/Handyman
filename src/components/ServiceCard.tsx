@@ -1,6 +1,5 @@
 import React from 'react';
 import { LucideIcon } from 'lucide-react';
-import Image from 'next/image';
 
 interface ServiceCardProps {
   title: string;

@@ -1,64 +1,72 @@
-import { Search, CalendarDays, ThumbsUp } from 'lucide-react';
+"use client";
+
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { steps } from '@/constants';
 
 export default function HowItWorks() {
-  const steps = [
-    {
-      id: 1,
-      title: 'Step 1: Choose Service',
-      description: 'Select the service you need and describe the job in a few words.',
-      icon: Search,
-      color: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400'
-    },
-    {
-      id: 2,
-      title: 'Step 2: Book Time',
-      description: 'Pick a date and time that works best for your schedule.',
-      icon: CalendarDays,
-      color: 'bg-cyan-100 text-cyan-600 dark:bg-cyan-900/40 dark:text-cyan-400'
-    },
-    {
-      id: 3,
-      title: 'Step 3: Pro Arrives',
-      description: 'A verified professional arrives and gets the job done right.',
-      icon: ThumbsUp,
-      color: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400'
-    }
-  ];
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start center", "end center"]
+  });
+
+  const pathProgress = useTransform(scrollYProgress, [0, 1], [0, 100]);
 
   return (
-    <section id="how-it-works" className="py-24 bg-white dark:bg-[#04081c]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
-            How It Works
-          </h2>
-          <p className="max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-400">
-            Getting your home sorted out is simpler than ever with our 3-step process.
-          </p>
+    <section ref={containerRef} className="py-32 bg-slate-950 relative overflow-hidden z-20">
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="text-center mb-12 flex flex-col items-center">
+          <motion.h2 
+             initial={{ opacity: 0, scale: 0.9 }}
+             whileInView={{ opacity: 1, scale: 1 }}
+             viewport={{ once: true }}
+             className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white tracking-tighter"
+          >
+            Three steps to <br className="sm:hidden" /><span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-indigo-400">perfect.</span>
+          </motion.h2>
         </div>
 
-        <div className="relative">
-          {/* Connecting line for desktop */}
-          <div className="hidden md:block absolute top-12 left-24 right-24 h-0.5 bg-gray-200 dark:bg-gray-800 z-0"></div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
-            {steps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div key={step.id} className="flex flex-col items-center text-center group">
-                  <div className={`w-24 h-24 rounded-full flex items-center justify-center mb-8 shadow-lg shadow-gray-200/50 dark:shadow-none border-4 border-white dark:border-[#04081c] transition-transform duration-300 group-hover:scale-110 ${step.color}`}>
-                    <Icon size={40} />
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-                    {step.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 px-4 text-lg">
-                    {step.description}
-                  </p>
-                </div>
-              );
-            })}
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 md:gap-8 pt-10">
+          
+          {/* Animated Connecting Line */}
+          <div className="hidden md:block absolute top-[25%] left-[10%] right-[10%] h-px bg-white/10 z-0 overflow-hidden">
+             <motion.div 
+               className="h-full bg-gradient-to-r from-transparent via-fuchsia-400 to-indigo-400"
+               style={{ width: "100%", x: useTransform(pathProgress, p => `-${100 - p}%`) }}
+             />
           </div>
+
+          {steps.map((step, idx) => (
+            <motion.div 
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.2, duration: 0.8 }}
+              className="relative z-10 flex flex-col items-center group"
+            >
+              {/* Interactive Node */}
+              <div className="relative mb-8">
+                <div className="absolute inset-0 bg-indigo-500/20 rounded-full blur-xl scale-150 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="w-24 h-24 rounded-[2rem] bg-slate-900 border border-white/10 flex items-center justify-center relative overflow-hidden group-hover:border-indigo-500/50 transition-colors shadow-2xl">
+                   <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-indigo-500/20 to-transparent"></div>
+                   <step.icon className="w-10 h-10 text-slate-300 group-hover:text-white transition-colors relative z-10" />
+                </div>
+                
+                {/* Floating Number Badge */}
+                <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold text-xs shadow-[0_0_15px_rgba(99,102,241,0.5)]">
+                  {step.num}
+                </div>
+              </div>
+
+              <h3 className="text-2xl font-bold text-white mb-3 text-center tracking-tight group-hover:text-indigo-300 transition-colors">{step.title}</h3>
+              <p className="text-slate-400 text-center text-lg font-light max-w-[250px]">{step.desc}</p>
+            </motion.div>
+          ))}
+          
         </div>
       </div>
     </section>

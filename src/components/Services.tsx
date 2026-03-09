@@ -1,74 +1,68 @@
 "use client";
 
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
-import { useRef } from 'react';
-import { services } from '@/constants';
+import Image from 'next/image';
+import ServiceCard from './ServiceCard';
+import Link from 'next/link';
+
+const laundryServices = [
+  { title: 'Laundry', providerCount: 12, image: 'https://images.unsplash.com/photo-1545173168-9f1947eeba01?w=800&auto=format&fit=crop&q=60' },
+  { title: 'Deep Cleaning', providerCount: 8, image: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800&auto=format&fit=crop&q=60' },
+  { title: 'Full Home Cleaning', providerCount: 15, image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&auto=format&fit=crop&q=60' },
+  { title: 'Sofa Cleaning', providerCount: 5, image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&auto=format&fit=crop&q=60' },
+];
 
 export default function Services() {
-  const containerRef = useRef(null);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-
-  const rotateY = useTransform(scrollYProgress, [0, 1], [-20, 20]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1, 0.9]);
-
   return (
-    <section ref={containerRef} id="services" className="py-32 bg-slate-950 relative z-20 overflow-hidden">
-      
-      {/* Heavy grid bg */}
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay"></div>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-6 md:gap-8">
-          <div className="max-w-3xl">
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white tracking-tighter mb-4 md:mb-6 leading-[1.1] md:leading-[0.9]">
-              Every trade, <br className="hidden sm:block"/>
-              <span className="text-slate-600">mastered.</span>
+    <section className="py-20 bg-white dark:bg-[#0D1115]/50 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="flex justify-between items-end mb-12">
+          <div>
+            <h2 className="text-3xl md:text-5xl font-black text-[#0D1115] dark:text-white mb-4 font-lexend">
+              Laundry & Cleaning <span className="text-[#007BFF]">Services</span>
             </h2>
+            <p className="text-gray-500 dark:text-gray-400 font-medium">Professional cleaning for your home and clothes</p>
           </div>
-          <button className="flex items-center text-white/50 hover:text-white transition-colors uppercase tracking-widest text-xs font-bold group pb-2 border-b border-white/10 hover:border-white">
-            View full catalog <ChevronRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-          </button>
+          <Link href="/services/laundry" className="text-[#007BFF] font-black hover:underline font-lexend">
+            View All
+          </Link>
         </div>
 
-        <motion.div 
-          style={{ rotateY, scale, transformPerspective: 1000 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10"
-        >
-          {services.map((svc, idx) => (
-             <motion.div 
-               key={svc.id}
-               custom={idx}
-               initial={{ opacity: 0, y: 50 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: true, margin: "-100px" }}
-               transition={{ delay: idx * 0.1, duration: 0.8, type: "spring", bounce: 0.4 }}
-               whileHover={{ y: -10, scale: 1.02 }}
-               className="group relative bg-slate-900 border border-white/5 p-8 rounded-[2.5rem] overflow-hidden cursor-pointer shadow-[0_0_0_rgba(0,0,0,0)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:border-white/20 transition-all"
-             >
-                {/* Dynamic hover glow */}
-                <div className={`absolute top-0 right-0 w-48 h-48 ${svc.bg} rounded-bl-full filter blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700`}></div>
-                
-                <div className="flex justify-between items-start mb-16 relative z-10">
-                  <div className={`w-16 h-16 rounded-2xl ${svc.bg} flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform duration-500`}>
-                    <svc.icon className={`w-8 h-8 ${svc.color}`} />
-                  </div>
-                  <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                    <ChevronRight className="w-4 h-4 text-white" />
-                  </div>
-                </div>
-
-                <div className="relative z-10">
-                  <h3 className="text-3xl font-bold text-white mb-2 tracking-tight group-hover:tracking-normal transition-all">{svc.title}</h3>
-                  <p className="text-slate-400 font-light text-lg">{svc.desc}</p>
-                </div>
-             </motion.div>
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {laundryServices.map((service, idx) => (
+            <ServiceCard 
+              key={service.title} 
+              title={service.title} 
+              providerCount={service.providerCount} 
+              image={service.image} 
+            />
           ))}
-        </motion.div>
+        </div>
+
+        {/* Promotional Banner */}
+        <div className="mt-24 relative w-full h-80 rounded-[2.5rem] overflow-hidden group cursor-pointer shadow-2xl transition-all duration-700">
+          <Image 
+            src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1600&auto=format&fit=crop&q=80" 
+            alt="Promotion" 
+            fill
+            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+            unoptimized
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-700/90 via-blue-600/70 to-blue-400/40 dark:from-blue-900/95 dark:via-blue-800/80 dark:to-blue-600/30 flex flex-col justify-center px-8 md:px-16 text-white transition-all duration-500">
+            <h3 className="text-3xl md:text-5xl font-black mb-4 max-w-xl leading-tight font-lexend">
+              Power Your Business with eDemand
+            </h3>
+            <p className="text-lg text-white/90 mb-8 max-w-md font-bold font-lexend">
+              Join thousands of professionals and grow your service business today.
+            </p>
+            <button className="w-fit px-10 py-4 bg-white text-[#007BFF] rounded-full font-black text-lg hover:bg-gray-100 transition-all hover:scale-105 shadow-xl hover:shadow-white/20 active:scale-95">
+              Register As Provider
+            </button>
+          </div>
+        </div>
+
       </div>
     </section>
   );

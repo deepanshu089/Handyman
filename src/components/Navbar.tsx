@@ -52,13 +52,13 @@ export default function Navbar() {
   ];
 
   return (
-    <>
+    <header className="sticky top-0 left-0 right-0 z-50 flex flex-col w-full shadow-xl transition-all duration-300">
       {/* Top Bar */}
-      <div className="bg-[#007BFF] text-white py-2 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+      <div className="bg-[#007BFF] text-white py-2 px-4 sm:px-6 lg:px-8 border-b border-[#007BFF] dark:border-white/10">
         <div className="max-w-7xl mx-auto flex justify-between items-center text-sm font-semibold">
           <Link href="/become-provider" className="flex items-center gap-2 hover:text-white/80 transition-opacity">
-            <UserPlus size={16} />
-            <span>Become Provider</span>
+            <UserPlus size={18} />
+            <span className="hover:underline underline-offset-2">Become Provider</span>
           </Link>
           
           <div className="flex items-center gap-6">
@@ -69,29 +69,28 @@ export default function Navbar() {
             </div>
             
             {/* Theme Toggle */}
-            <div className="flex items-center gap-3">
-              <Sun size={17} className={!isDarkMode ? 'text-yellow-300' : 'text-white/30'} />
+            <div className="flex items-center gap-2">
+              <Sun size={18} className="text-white" />
               <button 
                 onClick={toggleDarkMode}
-                className="relative w-11 h-6 bg-white/20 rounded-full transition-all duration-300 hover:bg-white/30 focus:outline-none border border-white/20"
+                className="relative w-10 h-5 bg-white/30 rounded-full transition-all duration-300 hover:bg-white/40 focus:outline-none"
                 aria-label="Toggle Theme"
               >
                 <motion.div 
-                  animate={{ x: isDarkMode ? 22 : 2.5 }}
-                  className="absolute top-1 w-4 h-4 bg-white rounded-full shadow-md"
+                  animate={{ x: isDarkMode ? 20 : 2 }}
+                  className="absolute top-0.5 w-4 h-4 bg-white rounded-full shadow-sm"
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
                 />
               </button>
-              <Moon size={17} className={isDarkMode ? 'text-indigo-200' : 'text-white/30'} />
             </div>
           </div>
         </div>
       </div>
 
       <nav 
-        className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`w-full transition-all duration-300 ${
           isScrolled 
-            ? 'shadow-xl py-3 bg-white/90 dark:bg-[#0D1115]/95 backdrop-blur-xl border-b border-black/5 dark:border-white/5' 
+            ? 'py-3 bg-white/90 dark:bg-[#0D1115]/95 backdrop-blur-xl border-b border-black/5 dark:border-white/5' 
             : 'py-5 bg-white dark:bg-[#0D1115]'
         }`}
       >
@@ -182,6 +181,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </nav>
-    </>
+    </header>
   );
 }

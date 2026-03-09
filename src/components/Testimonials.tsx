@@ -38,7 +38,7 @@ const reviews = [
     text: "Awesome Service, Polite behaviour, Complete geyser Installation, and explained the usage clearly.",
     avatar: "https://i.pravatar.cc/150?u=wrteam",
     images: [
-      "https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?w=400&h=400&fit=crop",
+      "https://images.unsplash.com/photo-1584622781564-1d9876a13d00?w=400&h=400&fit=crop",
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=400&fit=crop"
     ]
   },
@@ -81,16 +81,16 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="py-24 bg-[#f8f9fa] dark:bg-[#0D1115]/50 relative overflow-hidden transition-colors duration-300">
+    <section className="py-24 bg-[#007BFF] relative overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 items-start">
           
           {/* Header Content */}
           <div className="w-full lg:w-[35%] shrink-0 pt-8">
-            <h2 className="text-5xl md:text-6xl font-black text-[#0D1115] dark:text-white mb-8 leading-[1.1] font-lexend">
+            <h2 className="text-5xl md:text-6xl font-black text-white mb-8 leading-[1.1] font-lexend">
               What people say about our services
             </h2>
-            <p className="text-gray-500 dark:text-gray-400 text-lg md:text-xl font-medium mb-12 leading-relaxed font-lexend">
+            <p className="text-white/90 text-lg md:text-xl font-medium mb-12 leading-relaxed font-lexend">
               Read feedback from our valued customers to see how we&apos;ve made a difference for them. Your opinion matters to us—share your experience and help others make informed decisions.
             </p>
             
@@ -99,18 +99,18 @@ export default function Testimonials() {
               <button
                 onClick={prev}
                 disabled={currentIndex === 0}
-                className={`w-14 h-14 rounded-full border-2 border-gray-200 dark:border-white/20 flex items-center justify-center transition-all ${
-                  currentIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-[#007BFF] hover:text-white hover:border-[#007BFF] dark:hover:bg-white dark:hover:text-[#0D1115]'
-                } text-[#0D1115] dark:text-white`}
+                className={`w-14 h-14 rounded-full border-2 border-white/30 flex items-center justify-center transition-all ${
+                  currentIndex === 0 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-white hover:text-[#007BFF] hover:border-white'
+                } text-white`}
               >
                 <ChevronLeft size={28} />
               </button>
               <button
                 onClick={next}
                 disabled={currentIndex >= reviews.length - itemsPerView}
-                className={`w-14 h-14 rounded-full border-2 border-gray-200 dark:border-white/20 flex items-center justify-center transition-all ${
-                  currentIndex >= reviews.length - itemsPerView ? 'opacity-30 cursor-not-allowed' : 'hover:bg-[#007BFF] hover:text-white hover:border-[#007BFF] dark:hover:bg-white dark:hover:text-[#0D1115]'
-                } text-[#0D1115] dark:text-white`}
+                className={`w-14 h-14 rounded-full border-2 border-white/30 flex items-center justify-center transition-all ${
+                  currentIndex >= reviews.length - itemsPerView ? 'opacity-30 cursor-not-allowed' : 'hover:bg-white hover:text-[#007BFF] hover:border-white'
+                } text-white`}
               >
                 <ChevronRight size={28} />
               </button>
